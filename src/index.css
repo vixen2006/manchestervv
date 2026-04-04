@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f8f6f0;
+  --bg-secondary: #f0ece1;
+  --text-primary: #2d2a26;
+  --text-secondary: #5c5850;
+  --accent-primary: #3b82f6; /* Vibrant Blue */
+  --accent-secondary: #2563eb;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --glow-shadow: rgba(59, 130, 246, 0.3);
+}
+
+.dark {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121212;
+  --text-primary: #e7ebf3;
+  --text-secondary: #a0aab2;
+  --accent-primary: #2563eb;
+  --accent-secondary: #3b82f6;
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glow-shadow: rgba(37, 99, 235, 0.4);
+}
+
+*
+{
+  /* outline: solid red 2px; */
+}
+body
+{
+  @apply bg-background text-text font-poppins transition-colors duration-300;
+}
+.fill-hover
+{
+  @apply [&>*]:z-10 [&>*]:relative hover:before:w-full before:w-0 before:absolute before:duration-300 before:top-0 before:right-0 hover:before:left-0 before:scale-150 before:rounded-full overflow-clip before:h-full before:bg-primary 
+}
+.fill-hover-absolute
+{
+  @apply [&>*]:z-10 [&>*]:absolute hover:before:w-full before:w-0 before:absolute before:duration-300 before:top-0 before:right-0 hover:before:left-0 before:scale-150 before:rounded-full overflow-clip before:h-full before:bg-primary 
+}
+.gradient-text
+{
+  @apply from-primary to-secondary bg-gradient-to-t bg-clip-text text-transparent;
+}
+.transition-grow
+{
+  transition: flex-grow 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.anim-char-in
+{
+  animation: char-anim .5s cubic-bezier(.69,.13,0,1.39) forwards;
+  display: inline-block;
+  translate: 0 100%;
+}
+.anim-char-out
+{
+  animation: char-anim-2 .5s cubic-bezier(.69,.13,0,1.39) forwards;
+  display: inline-block;
+  /* translate: 0 100%; */
+}
+@keyframes char-anim {
+  0%   {translate: 0 100%;}
+  100% {translate: 0 0;}
+}
+@keyframes char-anim-2 {
+  0%   {translate: 0 0;}
+  100% {translate: 0 -100%;}
+}
+@media (min-width: 640px) {
+  .strokeText {
+    -webkit-text-stroke: 4px rgb(255, 255, 255);
+  }
+  
+}
+
+.strokeText {
+  -webkit-text-stroke: 2px rgb(255, 255, 255);
+  color: transparent;
+  opacity: .2;
+}
+
+.screenWipe
+{
+  animation: screen-wipe 2s cubic-bezier(.7,0,.3,1) forwards;
+}
+@keyframes screen-wipe {
+  0%   {translate: 0 -100%;}
+  40% {translate: 0 0;}
+  60% {translate: 0 0;}
+  100%   {translate: 0 100%;}
+}
+.responsive
+{
+  @apply bg-red-500 sm:bg-red-600 lg:bg-red-700 xl:bg-red-800 2xl:bg-red-900;
+}
+.inception-text
+{
+  animation: inception 2s linear forwards;
+}
+@keyframes inception {
+  0%   {letter-spacing: 1rem;text-indent:1rem}
+  100%   {letter-spacing: .5rem;text-indent:.5rem}
+}
+::-webkit-scrollbar
+{
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb
+{
+  @apply bg-primary rounded-full;
+}
+
+.white-outline
+{  
+  -webkit-filter: drop-shadow(2px 2px 0 white)
+                  drop-shadow(-2px 2px 0 white)
+                  drop-shadow(2px -2px 0 white)
+                  drop-shadow(-2px -2px 0 white);
+
+  filter: drop-shadow(2px 2px 0 white)
+          drop-shadow(-2px 2px 0 white)
+          drop-shadow(2px -2px 0 white)
+          drop-shadow(-2px -2px 0 white);
+}
+.white-outline
+{
+  transition: -webkit-filter,filter 300ms ease-in-out;
+}
+
+@keyframes moveBackground {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 10% 0;
+  }
+}
+
+.css-pattern {
+  background:radial-gradient(rgba(255,255,255,.07) 8%,transparent 8%);
+  background-position: 0% 0%;
+  background-size: 5vmin 5vmin;
+  animation: moveBackground 1s cubic-bezier(.1,0,.06,1) infinite; 
+}
+.accent-gradient
+{
+  @apply bg-gradient-to-r from-[#ffcc4a] to-[#faa214];
+  /* text-shadow: 0px 0px 60px 0px rgba(250, 162, 20, 0.671); */
+}
+.background-clip-text
+{
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cursor
+{
+  /* opacity: .3; */
+  /* filter: blur(200px); */
+  animation: spin 3s infinite linear;
+  translate: -50% -50%;
+}
+.spin
+{
+  animation: spin 20s infinite ease;
+  border-radius: 440rem;
+}
+
+/* =============================
+   MANCHESTER PAGE STYLES
+   ============================= */
+
+/* Glowing Buttons */
+.glow-btn {
+  position: relative;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+}
+
+.glow-btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  box-shadow: 0 0 15px var(--glow-shadow), 0 0 30px var(--glow-shadow);
+}
+
+.glow-btn-primary:hover {
+  box-shadow: 0 0 20px var(--glow-shadow), 0 0 40px var(--glow-shadow), 0 0 60px var(--glow-shadow);
+  transform: translateY(-2px);
+}
+
+.glow-btn-outline {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 8px var(--glow-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.glow-btn-outline:hover {
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3), 0 0 30px rgba(37, 99, 235, 0.15);
+  background: rgba(15, 23, 42, 0.8);
+  transform: translateY(-2px);
+}
+
+.glow-btn-active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(59, 130, 246, 0.2));
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(37, 99, 235, 0.15), inset 0 0 15px rgba(59, 130, 246, 0.1);
+  backdrop-filter: blur(10px);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(37, 99, 235, 0.15), inset 0 0 15px rgba(59, 130, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.5), 0 0 50px rgba(37, 99, 235, 0.25), inset 0 0 20px rgba(59, 130, 246, 0.15);
+  }
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.glass-badge {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+/* Accommodation Card */
+.accommodation-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardFadeIn 0.6s ease-out both;
+}
+
+.accommodation-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow:
+    0 0 20px var(--glow-shadow),
+    0 0 40px var(--glow-shadow),
+    0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(59, 130, 246, 0.4);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-dot {
+  width: 4px;
+  height: 8px;
+  background: #3b82f6;
+  border-radius: 2px;
+  animation: scrollBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(12px);
+    opacity: 0.3;
+  }
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spinLoader 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spinLoader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Manchester page background */
+.manchester-page {
+  background: radial-gradient(ellipse at 50% 0%, var(--glow-shadow) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, var(--glow-shadow) 0%, transparent 50%),
+              var(--bg-primary);
+  transition: background 0.3s ease;
+}
